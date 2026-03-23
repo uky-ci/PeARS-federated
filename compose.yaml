@@ -1,0 +1,20 @@
+services:
+  pears:
+    build: .
+    ports:
+      - ${APP_PORT}:80
+    volumes:
+      - pears:/var/lib/pears/data
+    networks:
+      - internal
+    env_file:
+      - .env
+
+volumes:
+  pears: {}
+
+networks:
+  internal:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1280
